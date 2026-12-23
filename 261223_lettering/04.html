@@ -1,0 +1,177 @@
+<!-- [레터링 프로모션 수정본 04 TIP 폰트 꾸미기] -->
+<style>
+@font-face{font-family:wl-paper;src:url("https://office.weclo.kr/fonts/v1/wf74-paperlogy.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-bhs;src:url("https://office.weclo.kr/fonts/v1/wf12-black-han-sans.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-jua;src:url("https://office.weclo.kr/fonts/v1/wf16-bm-jua.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-anton;src:url("https://office.weclo.kr/fonts/v1/wf54-anton.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-bebas;src:url("https://office.weclo.kr/fonts/v1/wf64-bebas-neue.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-lilita;src:url("https://office.weclo.kr/api/storefront/fonts/uf59acdb9992b41c5bee9417eb/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-archivo;src:url("https://office.weclo.kr/api/storefront/fonts/ufc64832d72eda492aaec515e2/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-graduate;src:url("https://office.weclo.kr/api/storefront/fonts/uf06afb9a1921b67d9cfe49dff/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-alfa;src:url("https://office.weclo.kr/api/storefront/fonts/uf540016c6ead6c6ac6f6967de/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-bagel;src:url("https://office.weclo.kr/api/storefront/fonts/ufa51ecf5e976763e8f8191e2f/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-playfair;src:url("https://office.weclo.kr/api/storefront/fonts/uf59024a785cf34cd367318c58/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-sacramento;src:url("https://office.weclo.kr/api/storefront/fonts/uf5c1dacc092389d23aa1a6c7b/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-brush;src:url("https://office.weclo.kr/api/storefront/fonts/uf0822cffc22fe110ff1dbc6c6/file") format("woff2");font-display:swap}
+.wlp{box-sizing:border-box;width:var(--wlw,100vw);margin-left:calc(50% - var(--wlw,100vw)/2);overflow:hidden;background:#fff;color:#000;font:400 17px/1.6 Pretendard,"Pretendard Variable",sans-serif;letter-spacing:-.02em;word-break:keep-all;text-align:left}
+.wlp *,.wlp *::before{box-sizing:border-box}
+.wlp h2,.wlp h3,.wlp p,.wlp ul,.wlp dl,.wlp dd,.wlp figure{margin:0;padding:0}
+.wlp ul{list-style:none}
+.wlp h2{font:400 clamp(32px,4.8vw,64px)/1.16 wl-paper,Pretendard,sans-serif;letter-spacing:-.045em;color:inherit}
+.wlp h3{font:700 22px/1.35 Pretendard,sans-serif;letter-spacing:-.03em;color:inherit}
+.wlp a{color:inherit;text-decoration:none}
+.wlp button,.wlp input{font:inherit;letter-spacing:inherit;color:inherit;border-radius:0}
+.wlp button{cursor:pointer}
+.wlp a:focus-visible,.wlp button:focus-visible,.wlp input:focus-visible,.wlp summary:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.wlp .in{width:min(1200px,100% - 40px);margin:0 auto}
+.wlp.dark,.wlp .dark{background:#000;color:#fff}
+.wlp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:700;font-size:17px;background:#000;color:#fff;border:1px solid #000}
+.wlp a.btn{color:#fff}.wlp a.btn.w{color:#000}.wlp .btn.w{background:#fff;color:#000;border-color:#fff}
+.wlp .btn.o{background:transparent;color:inherit;border-color:currentColor}
+.wlp .g{position:relative;display:block}
+.wlp .g img{display:block;width:100%;height:auto;margin:0}.wlp .g.hd img{aspect-ratio:601/695}.wlp .g.mt img{aspect-ratio:662/727}
+.wlp .ds{position:absolute;display:block}
+.wlp .ds svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:767px){.wlp{font-size:16px}.wlp .btn{min-height:52px;padding:0 20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.wlp *{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* 공통 도구: 글자 모양(부채꼴·반원·원형·외곽선)을 사이트 '텍스트 꾸미기'와 같은 방식으로 그립니다 */
+(function(){
+var vw=function(){document.documentElement.style.setProperty('--wlw',document.documentElement.clientWidth+'px')};vw();
+if(window.WLP)return;addEventListener('resize',vw);
+var n=0,esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+/* 사이트 '꾸미기 모양'과 같은 계산식: 부채꼴 곡률 b는 -70~70, 반원 h, 외곽선 o는 0.3~5mm
+   o = {W 디자인 폭(mm), r 전체 기울기, L:[{t 문구, f 서체, c 글자색, s 외곽선색, o 외곽선(mm), b 곡률, h 반원, w 폭 비율, g 위 간격}]} */
+var cx=document.createElement('canvas').getContext('2d');cx.textAlign='center';
+function pt(l,u){ /* 사이트 좌표(가로 0~100)에서 가운데부터 u만큼 떨어진 점과 기울기 */
+ if(l.h){var a=u/40;return[50+40*Math.sin(a),70-40*Math.cos(a),Math.cos(a),Math.sin(a)]}
+ var b=l.b||0,t=.5,s=0,d=u<0?-.004:.004,x=50,y=65-.5*b,X,Y;
+ while(s<Math.abs(u)){t+=d;X=8+84*t;Y=65-2*t*(1-t)*b;s+=Math.hypot(X-x,Y-y);x=X;y=Y}
+ var dx=84,dy=-2*b*(1-2*t),m=Math.hypot(dx,dy);return[x,y,dx/m,dy/m]}
+function lay(o){var W=o.W||240,y=0,prev=null,out=[];
+ o.L.forEach(function(l,i){var n=l.t.length||1,ls=l.ls||0;cx.font='100px "'+(l.f||'wl-lilita')+'",wl-bhs,sans-serif';
+  var m=cx.measureText(l.t),e=ls*50*(n-1),il=m.actualBoundingBoxLeft+e,ir=m.actualBoundingBoxRight+e,A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent,
+  ow=(l.o||0)*1000/W,cur=l.b||l.h,F=cur?Math.min(10,100/(1.15*n)):100,q=F/100,pts=[],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,j,p;
+  if(cur){for(j=0;j<=24;j++){p=pt(l,q*(-il+(il+ir)*j/24));[[A*q],[-D*q]].forEach(function(h,k){var X=p[0]+p[3]*h[0],Y=p[1]-p[2]*h[0];if(k)pts.push([X-50,Y]);x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})}
+   var half=Math.max(50-x0,x1-50);x0=50-half;x1=50+half}
+  else{x0=50-Math.max(il,ir);x1=50+Math.max(il,ir);y0=-A;y1=D;pts=[[-(x1-50),D],[x1-50,D]]}
+  var k=((l.w||1)*1000-2*ow)/(x1-x0);if(l.z)k=Math.min(k,l.z/F);
+  var hw=(x1-x0)*k/2+ow,top=y;if(prev){top=0;prev.forEach(function(v){if(Math.abs(v[0])<=hw+20)top=Math.max(top,v[1])});if(!top)top=y;top+=l.g==null?30:l.g}
+  var ty=top+ow-y0*k,P=function(X,Y){return(500+(X-50)*k).toFixed(1)+','+(Y*k+ty).toFixed(1)},c0=cur?pt(l,0):null,ce=cur?pt(l,q*ir):null;
+  out.push({t:l.t,f:l.f||'wl-lilita',c:l.c||'#000',s:l.o?l.s:'',ow:ow,fs:F*k,ls:ls,x:500,y:cur?c0[1]*k+ty:ty,cur:l.h?'h':(l.b||0),
+   sag:cur?(ce[1]-c0[1])*k:0,ch:cur?2*(ce[0]-50)*k:0,
+   d:l.h?'M'+P(10,70)+' A'+(40*k).toFixed(1)+','+(40*k).toFixed(1)+' 0 0 1 '+P(90,70):l.b?'M'+P(8,65)+' Q'+P(50,65-l.b)+' '+P(92,65):'',
+   bb:[500-hw,top,500+hw,y1*k+ty+ow]});
+  prev=pts.map(function(v){return[v[0]*k,v[1]*k+ty+ow]});y=Math.max(y,y1*k+ty+ow)});
+ return{H:y,r:o.r||0,W:W,L:out}}
+function svg(a){var pad=a.r?1000*Math.abs(Math.sin(a.r*Math.PI/180))/2:0;
+ return '<svg viewBox="0 '+(-pad).toFixed(0)+' 1000 '+(a.H+2*pad).toFixed(0)+'" aria-hidden="true">'+(a.r?'<g transform="rotate('+a.r+' 500 '+(a.H/2).toFixed(0)+')">':'')+a.L.map(function(l){
+  var id='p'+(++n)+Math.random().toString(36).slice(2,6),at='text-anchor="middle" font-family="'+l.f+',wl-bhs,sans-serif" font-size="'+l.fs.toFixed(1)+'"'+(l.ls?' letter-spacing="'+(l.ls*l.fs).toFixed(1)+'"':''),
+  T=function(x){return l.d?'<text '+at+x+'><textPath href="#'+id+'" startOffset="50%">'+esc(l.t)+'</textPath></text>':'<text x="500" y="'+l.y.toFixed(1)+'" '+at+x+'>'+esc(l.t)+'</text>'};
+  return(l.d?'<path id="'+id+'" d="'+l.d+'" fill="none"/>':'')+(l.s?T(' fill="'+l.s+'" stroke="'+l.s+'" stroke-width="'+(2*l.ow).toFixed(1)+'" stroke-linejoin="round"'):'')+T(' fill="'+l.c+'"')}).join('')+(a.r?'</g>':'')+'</svg>'}
+function fit(root){(root||document).querySelectorAll('.wlp .ds[data-o]').forEach(function(e){e.innerHTML=svg(lay(JSON.parse(e.dataset.o)))})}
+/* 옷 위 배치: 상품 편집 화면의 인쇄 영역(가로 29cm) 안에만 놓습니다 */
+var Z={hd:[26,38.5],mt:[22,40.6]};
+/* 82갤러리 기모 제품컷: '00_제품컷' 위젯이 WLPIMG에 넣어 줍니다 */
+function im(k){return '<img data-cut="'+k+'" src="'+((window.WLPIMG||{})[k]||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')+'" alt="'}
+function ds(type,o,x,y){var w=Math.min(o.W||240,285)/290*Z[type][1];return '<span class="ds" style="left:'+((x||50)-w/2)+'%;top:'+(y||Z[type][0])+'%;width:'+w+'%" data-o="'+esc(JSON.stringify(o))+'"></span>'}
+var all=function(){fit()};
+if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}
+window.WLP={lay:lay,svg:svg,ds:ds,fit:fit,esc:esc,im:im,
+ g:function(type,col,o,alt){return '<span class="g '+type+' '+col+'">'+im(type+'_'+col)+(alt||'')+'">'+(o?ds(type,o):'')+'</span>'},
+ won:function(v){return v.toLocaleString('ko-KR')+'원'}};
+})();
+</script>
+
+<style>
+.wlp.wlb h2{font:700 clamp(26px,3vw,38px)/1.38 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center}
+.wlp.wlb h2{text-wrap:balance}.wlp.wlb .sub{margin-top:14px;text-align:center;color:#555;font-size:17px}
+.wlp.wlb .go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 34px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:700}
+.wlp.wlb .ray{display:grid;place-items:center}.wlp.wlb .ray .g img,.wlp.wlb .rl .g img{filter:drop-shadow(0 5px 9px rgba(24,28,40,.10)) drop-shadow(0 24px 34px rgba(24,28,40,.17))}
+.wlp.wlb .sd{box-shadow:0 18px 44px rgba(28,33,56,.14),0 3px 10px rgba(28,33,56,.08)}
+.wlp.wlp.wlb a.go{color:#fff}.wlp.wlp.wlb a.go.w{color:#000;background:#fff}
+@font-face{font-family:wl-elite;src:url("https://office.weclo.kr/api/storefront/fonts/uf94b475231ec7bf248a64f3b4/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-dancing;src:url("https://office.weclo.kr/api/storefront/fonts/uf50c5cef1513001914e1f5a0e/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-unbounded;src:url("https://office.weclo.kr/api/storefront/fonts/uffe0d7812340b064f680d1a4b/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-bubble;src:url("https://office.weclo.kr/fonts/v1/wf65-super-bubble.woff2") format("woff2");font-display:swap}
+.wlp.wlb.b4{background:#ebebeb;padding:76px 0 84px}
+.wlp.wlb.b4 .hd2{text-align:center;font-weight:700;font-size:26px}
+.wlp.wlb.b4 .st{display:flex;flex-direction:column;align-items:center;gap:14px;margin:44px 0 26px;font-weight:700;font-size:20px;text-align:center}.wlp.wlb.b4 .st i{width:34px;height:34px;border:1.5px solid #1f1f1f;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px}
+.wlp.wlb.b4 .cd{background:#fff;border-radius:20px;overflow:hidden}.wlp.wlb.b4 .ft{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 44px;padding:52px 30px}.wlp.wlb.b4 .ft div{text-align:center}.wlp.wlb.b4 .ft span{display:block;line-height:1.25;white-space:nowrap}.wlp.wlb.b4 .ft em{font-style:normal;font-size:13px;color:#666}
+.wlp.wlb.b4 .wla{border:0}.wlp.wlb.b4 .wla .cv .g{width:min(100%,416px)}.wlp.wlb.b4 .wla .cv .g>img{filter:drop-shadow(0 5px 9px rgba(24,28,40,.10)) drop-shadow(0 24px 34px rgba(24,28,40,.17))}@media(max-width:767px){.wlp.wlb.b4 .wla .cv{padding:26px 16px 34px}.wlp.wlb.b4 .wla .cv .g{width:70%}}
+.wlp.wlb.b4 .ck{margin-top:56px;text-align:center}.wlp.wlb.b4 .ck h3{font-size:22px}.wlp.wlb.b4 .ck p{margin:10px 0 26px}.wlp.wlb.b4 .ck .go{width:min(320px,100%);margin:0 auto}
+@media(max-width:767px){.wlp.wlb.b4{padding:52px 0}.wlp.wlb.b4 .st{font-size:17px}.wlp.wlb.b4 .ft{gap:18px 22px;padding:30px 12px}.wlp.wlb.b4 .ft span{font-size:var(--m)!important}}
+.wla{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border:1px solid #cfd3dc}
+.wla .cv{background:#eff1f6;display:grid;place-items:center;padding:36px}
+.wla .cv .g{width:min(100%,470px)}
+.wla .pn{background:#fff;border-left:1px solid #cfd3dc;font-size:15px}
+.wla .f{padding:20px 26px;border-bottom:1px solid #e3e6ec;transition:background .25s}
+.wla .f.on{background:#e9edfb}
+.wla .f b{display:block;margin-bottom:10px;font-size:15px}
+.wla .box{height:46px;border:1px solid #c5cad6;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:17px;overflow:hidden;white-space:nowrap}
+.wla .sw{display:flex;gap:9px}.wla .sw i{width:32px;height:32px;border-radius:50%;border:1px solid #cfd3dc}
+.wla .sw i.s{outline:2px solid #1b2f7e;outline-offset:3px}
+.wla .sh{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wla .sh span{height:42px;display:grid;place-items:center;background:#f3f4f7;border:1px solid transparent}
+.wla .sh span.s{background:#fff;border-color:#1b2f7e;color:#1b2f7e;font-weight:700}
+.wla .rg{position:relative;height:4px;background:#d9dde6;margin:20px 9px 8px}.wla .rg u{position:absolute;left:0;top:0;height:4px;background:#1b2f7e}.wla .rg i{position:absolute;top:-7px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:2px solid #1b2f7e}
+.wla .cv{position:relative}
+.wla .cv .g{width:min(100%,520px)}
+.wla .zone{position:absolute;left:30.3%;width:38.5%;top:20.5%;height:28.1%;border:2px dashed #1b2f7e;opacity:0;transition:opacity .3s}
+.wla .zone b{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;background:#1b2f7e;color:#fff;font-size:12px;font-weight:600;padding:2px 8px}
+.wla.mv .zone{opacity:1}
+.wla .cur{position:absolute;width:26px;height:26px;opacity:0;margin:-2px 0 0 -4px}.wla.mv .cur{opacity:1}
+.wla.mv .ds{outline:2px solid #2f6bff;outline-offset:4px}
+.wla .sh{grid-template-columns:repeat(6,1fr)}.wla .sh span{font-size:12px;letter-spacing:-.05em;white-space:nowrap}
+.wla .pos{font-size:14px;color:#444}
+.wla .rg::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:10px;background:#8b93a8}.wla .rg.n::after{display:none}
+@media(max-width:1100px) and (min-width:768px){.wla .f{padding:13px 18px}.wla .cv{padding:16px}.wla .sh{grid-template-columns:repeat(3,1fr)}.wla .sh span{height:32px}}
+@media(max-width:767px){.wla{grid-template-columns:1fr}.wla .cv{padding:16px}.wla .cv .g{width:88%}.wla .pn{border-left:0;border-top:1px solid #cfd3dc}.wla .f{padding:10px 14px}.wla .f b{margin-bottom:6px;font-size:14px}.wla .zone b{margin:0;font-size:11px}.wla .box{height:38px}.wla .sh{grid-template-columns:repeat(6,auto)}.wla .sh span{height:32px;font-size:11px;padding:0 3px}.wla .sw i{width:24px;height:24px}.wla .rg{margin-top:14px}}
+</style>
+<div class="wlp wlb b4">
+<div class="in"><p class="hd2">TIP</p>
+<div class="st"><i>1</i><p>같은 문장도 폰트에 따라 무드가 달라져요.</p></div>
+<div class="cd sd ft"><div><span style="--m:26px;font-size:46px;font-family:wl-bagel,wl-lilita;color:#1f1f1f">Good Vibes Only</span><em>Bagel Fat One</em></div><div><span style="--m:30px;font-size:52px;font-family:wl-sacramento,wl-lilita;color:#663d3d">Good Vibes Only</span><em>Sacramento</em></div><div><span style="--m:26px;font-size:46px;font-family:wl-bebas,wl-lilita;color:#24324f">Good Vibes Only</span><em>Bebas Neue</em></div><div><span style="--m:19px;font-size:34px;font-family:wl-elite,wl-lilita;color:#1f1f1f">Good Vibes Only</span><em>Special Elite</em></div><div><span style="--m:25px;font-size:44px;font-family:wl-dancing,wl-lilita;color:#663d3d">Good Vibes Only</span><em>Dancing Script</em></div><div><span style="--m:18px;font-size:32px;font-family:wl-unbounded,wl-lilita;color:#1f1f1f">Good Vibes Only</span><em>Unbounded</em></div><div><span style="--m:23px;font-size:40px;font-family:wl-bubble,wl-lilita;color:#24324f">Good Vibes Only</span><em>Super Bubble</em></div><div><span style="--m:24px;font-size:42px;font-family:wl-playfair,wl-lilita;color:#1f1f1f">Good Vibes Only</span><em>Playfair Display</em></div><div><span style="--m:25px;font-size:44px;font-family:wl-brush,wl-lilita;color:#663d3d">Good Vibes Only</span><em>Caveat Brush</em></div></div>
+<div class="st"><i>2</i><p>텍스트 꾸미기 기능으로 형태를 바꿀 수 있어요.</p></div>
+<div class="cd sd"><div class="wla" role="img" aria-label="문구 입력, 서체, 색상, 부채꼴, 외곽선 순서로 꾸민 뒤 디자인을 가슴 위치로 끌어 옮기는 장면">
+  <div class="cv" data-cv></div>
+  <div class="pn">
+   <div class="f"><b>문구</b><div class="box" data-t></div></div>
+   <div class="f"><b>서체와 스타일</b><div class="box" data-f></div></div>
+   <div class="f"><b>텍스트 색상</b><div class="sw" data-c></div></div>
+   <div class="f"><b data-kl>꾸미기 모양</b><div class="sh"><span>없음</span><span>부채꼴</span><span>원형</span><span>반원</span><span>정사각형</span><span>직사각형</span></div><div class="rg" data-k><u></u><i></i></div></div>
+   <div class="f"><b data-wl>외곽선</b><div class="sw" data-s></div><div class="rg n" data-w><u></u><i></i></div></div>
+   <div class="f"><b>위치</b><p class="pos">옷 위에서 끌어서 가슴 위쪽으로 옮겨요</p></div>
+  </div>
+ </div></div>
+<div class="ck"><h3>Check</h3><p>입력한 문구 그대로 제작되니,<br>오탈자가 있는지 꼼꼼히 확인해 주세요!</p><a class="go" href="/shop_view/?idx=6604" target="_blank" rel="noopener">지금 문구 넣어보기</a></div></div>
+</div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;
+var A=root.querySelector('.wla'),$=function(s){return A.querySelector(s)},F=A.querySelectorAll('.f');
+var TXT='BROOKLYN',C=['#ffffff','#000000','#c5172c','#1c2b4a','#19573a','#ffd23c'],FN=[['Pretendard','기본 고딕(Pretendard)'],['wl-bebas','Bebas Neue'],['wl-lilita','Lilita One Regular'],['wl-graduate','Graduate Regular']];
+$('[data-cv]').innerHTML='<span class="g hd mel">'+WLP.im('hd_mel')+'"><span class="zone"><b>인쇄 영역</b></span><span class="ds"></span><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z" fill="#000" stroke="#fff" stroke-width="1.6"/></svg></span>';
+$('[data-c]').innerHTML=$('[data-s]').innerHTML=C.map(function(c){return '<i style="background:'+c+'"></i>'}).join('');
+var cl=function(x){return Math.max(0,Math.min(1,x))},ez=function(x){x=cl(x);return x*x*(3-2*x)},last='';
+function rg(e,p){e.children[0].style.width=e.children[1].style.left=(p*100)+'%'}
+function frame(t){ /* t: 0~14초 */
+ var n=Math.max(1,Math.min(8,Math.floor(t/.2)+1)),txt=TXT.slice(0,n),fi=t<2.2?0:t<2.8?1:t<3.4?2:3,ci=t<4.3?1:t<4.8?2:3,fan=t>=5.6,b=Math.round(60*ez((t-5.9)/1.3)),
+ st=t>=7.6,w=st?.3+2*ez((t-7.9)/1.1):0,mv=t>=9.6&&t<12.4,m=ez((t-10.2)/1.5),on=t<2?0:t<4?1:t<5.4?2:t<7.4?3:t<9.4?4:t<12.4?5:-1;
+ var key=[txt,fi,ci,b,w.toFixed(1),on,fan,m.toFixed(3),mv].join();if(key===last)return;last=key;
+ var W=240*n/8,wd=W/290*38.5,o={W:W,L:[{t:txt,f:FN[fi][0],c:C[ci],s:C[0],o:st?w:0,b:b}]},d=$('.ds'),x=46.5+3.5*m,y=35.5-9.5*m;
+ d.innerHTML=WLP.svg(WLP.lay(o));d.style.cssText='width:'+wd+'%;left:'+(x-wd/2)+'%;top:'+y+'%';
+ A.classList.toggle('mv',mv);$('.cur').style.cssText='left:'+(x+4)+'%;top:'+(y+7)+'%';
+ F.forEach(function(f,i){f.classList.toggle('on',i===on)});
+ $('[data-t]').textContent=txt;$('[data-f]').textContent=FN[fi][1];$('[data-f]').style.fontFamily=FN[fi][0];
+ [].forEach.call($('[data-c]').children,function(i,q){i.className=q===ci?'s':''});[].forEach.call($('[data-s]').children,function(i,q){i.className=st&&q===0?'s':''});
+ [].forEach.call(A.querySelectorAll('.sh span'),function(s,q){s.className=q===(fan?1:0)?'s':''});
+ $('[data-kl]').textContent='꾸미기 모양'+(fan?', 곡률 '+b:'');$('[data-wl]').textContent='외곽선'+(st?', 두께 '+w.toFixed(1)+'mm':'');
+ rg($('[data-k]'),(b+70)/140);rg($('[data-w]'),(Math.max(.3,w)-.3)/4.7);
+}
+A.wlpFrame=frame;frame(14);
+if(document.fonts)document.fonts.ready.then(function(){last='';frame(14)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+var vis=false,t0=0,run=function(now){if(!vis)return;if(!t0)t0=now;frame(((now-t0)/1000)%14.5);requestAnimationFrame(run)};
+new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=true;t0=0;requestAnimationFrame(run)}else vis=v},{threshold:.25}).observe(A)}
+})();
+</script>

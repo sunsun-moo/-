@@ -1,0 +1,108 @@
+<!-- [레터링 프로모션 수정본 09 상품정보 기모] -->
+<style>
+@font-face{font-family:wl-paper;src:url("https://office.weclo.kr/fonts/v1/wf74-paperlogy.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-bhs;src:url("https://office.weclo.kr/fonts/v1/wf12-black-han-sans.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-jua;src:url("https://office.weclo.kr/fonts/v1/wf16-bm-jua.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-anton;src:url("https://office.weclo.kr/fonts/v1/wf54-anton.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-bebas;src:url("https://office.weclo.kr/fonts/v1/wf64-bebas-neue.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-lilita;src:url("https://office.weclo.kr/api/storefront/fonts/uf59acdb9992b41c5bee9417eb/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-archivo;src:url("https://office.weclo.kr/api/storefront/fonts/ufc64832d72eda492aaec515e2/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-graduate;src:url("https://office.weclo.kr/api/storefront/fonts/uf06afb9a1921b67d9cfe49dff/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-alfa;src:url("https://office.weclo.kr/api/storefront/fonts/uf540016c6ead6c6ac6f6967de/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-bagel;src:url("https://office.weclo.kr/api/storefront/fonts/ufa51ecf5e976763e8f8191e2f/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-playfair;src:url("https://office.weclo.kr/api/storefront/fonts/uf59024a785cf34cd367318c58/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-sacramento;src:url("https://office.weclo.kr/api/storefront/fonts/uf5c1dacc092389d23aa1a6c7b/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-brush;src:url("https://office.weclo.kr/api/storefront/fonts/uf0822cffc22fe110ff1dbc6c6/file") format("woff2");font-display:swap}
+.wlp{box-sizing:border-box;width:var(--wlw,100vw);margin-left:calc(50% - var(--wlw,100vw)/2);overflow:hidden;background:#fff;color:#000;font:400 17px/1.6 Pretendard,"Pretendard Variable",sans-serif;letter-spacing:-.02em;word-break:keep-all;text-align:left}
+.wlp *,.wlp *::before{box-sizing:border-box}
+.wlp h2,.wlp h3,.wlp p,.wlp ul,.wlp dl,.wlp dd,.wlp figure{margin:0;padding:0}
+.wlp ul{list-style:none}
+.wlp h2{font:400 clamp(32px,4.8vw,64px)/1.16 wl-paper,Pretendard,sans-serif;letter-spacing:-.045em;color:inherit}
+.wlp h3{font:700 22px/1.35 Pretendard,sans-serif;letter-spacing:-.03em;color:inherit}
+.wlp a{color:inherit;text-decoration:none}
+.wlp button,.wlp input{font:inherit;letter-spacing:inherit;color:inherit;border-radius:0}
+.wlp button{cursor:pointer}
+.wlp a:focus-visible,.wlp button:focus-visible,.wlp input:focus-visible,.wlp summary:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.wlp .in{width:min(1200px,100% - 40px);margin:0 auto}
+.wlp.dark,.wlp .dark{background:#000;color:#fff}
+.wlp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:700;font-size:17px;background:#000;color:#fff;border:1px solid #000}
+.wlp a.btn{color:#fff}.wlp a.btn.w{color:#000}.wlp .btn.w{background:#fff;color:#000;border-color:#fff}
+.wlp .btn.o{background:transparent;color:inherit;border-color:currentColor}
+.wlp .g{position:relative;display:block}
+.wlp .g img{display:block;width:100%;height:auto;margin:0}.wlp .g.hd img{aspect-ratio:601/695}.wlp .g.mt img{aspect-ratio:662/727}
+.wlp .ds{position:absolute;display:block}
+.wlp .ds svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:767px){.wlp{font-size:16px}.wlp .btn{min-height:52px;padding:0 20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.wlp *{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* 공통 도구: 글자 모양(부채꼴·반원·원형·외곽선)을 사이트 '텍스트 꾸미기'와 같은 방식으로 그립니다 */
+(function(){
+var vw=function(){document.documentElement.style.setProperty('--wlw',document.documentElement.clientWidth+'px')};vw();
+if(window.WLP)return;addEventListener('resize',vw);
+var n=0,esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+/* 사이트 '꾸미기 모양'과 같은 계산식: 부채꼴 곡률 b는 -70~70, 반원 h, 외곽선 o는 0.3~5mm
+   o = {W 디자인 폭(mm), r 전체 기울기, L:[{t 문구, f 서체, c 글자색, s 외곽선색, o 외곽선(mm), b 곡률, h 반원, w 폭 비율, g 위 간격}]} */
+var cx=document.createElement('canvas').getContext('2d');cx.textAlign='center';
+function pt(l,u){ /* 사이트 좌표(가로 0~100)에서 가운데부터 u만큼 떨어진 점과 기울기 */
+ if(l.h){var a=u/40;return[50+40*Math.sin(a),70-40*Math.cos(a),Math.cos(a),Math.sin(a)]}
+ var b=l.b||0,t=.5,s=0,d=u<0?-.004:.004,x=50,y=65-.5*b,X,Y;
+ while(s<Math.abs(u)){t+=d;X=8+84*t;Y=65-2*t*(1-t)*b;s+=Math.hypot(X-x,Y-y);x=X;y=Y}
+ var dx=84,dy=-2*b*(1-2*t),m=Math.hypot(dx,dy);return[x,y,dx/m,dy/m]}
+function lay(o){var W=o.W||240,y=0,prev=null,out=[];
+ o.L.forEach(function(l,i){var n=l.t.length||1,ls=l.ls||0;cx.font='100px "'+(l.f||'wl-lilita')+'",wl-bhs,sans-serif';
+  var m=cx.measureText(l.t),e=ls*50*(n-1),il=m.actualBoundingBoxLeft+e,ir=m.actualBoundingBoxRight+e,A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent,
+  ow=(l.o||0)*1000/W,cur=l.b||l.h,F=cur?Math.min(10,100/(1.15*n)):100,q=F/100,pts=[],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,j,p;
+  if(cur){for(j=0;j<=24;j++){p=pt(l,q*(-il+(il+ir)*j/24));[[A*q],[-D*q]].forEach(function(h,k){var X=p[0]+p[3]*h[0],Y=p[1]-p[2]*h[0];if(k)pts.push([X-50,Y]);x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})}
+   var half=Math.max(50-x0,x1-50);x0=50-half;x1=50+half}
+  else{x0=50-Math.max(il,ir);x1=50+Math.max(il,ir);y0=-A;y1=D;pts=[[-(x1-50),D],[x1-50,D]]}
+  var k=((l.w||1)*1000-2*ow)/(x1-x0);if(l.z)k=Math.min(k,l.z/F);
+  var hw=(x1-x0)*k/2+ow,top=y;if(prev){top=0;prev.forEach(function(v){if(Math.abs(v[0])<=hw+20)top=Math.max(top,v[1])});if(!top)top=y;top+=l.g==null?30:l.g}
+  var ty=top+ow-y0*k,P=function(X,Y){return(500+(X-50)*k).toFixed(1)+','+(Y*k+ty).toFixed(1)},c0=cur?pt(l,0):null,ce=cur?pt(l,q*ir):null;
+  out.push({t:l.t,f:l.f||'wl-lilita',c:l.c||'#000',s:l.o?l.s:'',ow:ow,fs:F*k,ls:ls,x:500,y:cur?c0[1]*k+ty:ty,cur:l.h?'h':(l.b||0),
+   sag:cur?(ce[1]-c0[1])*k:0,ch:cur?2*(ce[0]-50)*k:0,
+   d:l.h?'M'+P(10,70)+' A'+(40*k).toFixed(1)+','+(40*k).toFixed(1)+' 0 0 1 '+P(90,70):l.b?'M'+P(8,65)+' Q'+P(50,65-l.b)+' '+P(92,65):'',
+   bb:[500-hw,top,500+hw,y1*k+ty+ow]});
+  prev=pts.map(function(v){return[v[0]*k,v[1]*k+ty+ow]});y=Math.max(y,y1*k+ty+ow)});
+ return{H:y,r:o.r||0,W:W,L:out}}
+function svg(a){var pad=a.r?1000*Math.abs(Math.sin(a.r*Math.PI/180))/2:0;
+ return '<svg viewBox="0 '+(-pad).toFixed(0)+' 1000 '+(a.H+2*pad).toFixed(0)+'" aria-hidden="true">'+(a.r?'<g transform="rotate('+a.r+' 500 '+(a.H/2).toFixed(0)+')">':'')+a.L.map(function(l){
+  var id='p'+(++n)+Math.random().toString(36).slice(2,6),at='text-anchor="middle" font-family="'+l.f+',wl-bhs,sans-serif" font-size="'+l.fs.toFixed(1)+'"'+(l.ls?' letter-spacing="'+(l.ls*l.fs).toFixed(1)+'"':''),
+  T=function(x){return l.d?'<text '+at+x+'><textPath href="#'+id+'" startOffset="50%">'+esc(l.t)+'</textPath></text>':'<text x="500" y="'+l.y.toFixed(1)+'" '+at+x+'>'+esc(l.t)+'</text>'};
+  return(l.d?'<path id="'+id+'" d="'+l.d+'" fill="none"/>':'')+(l.s?T(' fill="'+l.s+'" stroke="'+l.s+'" stroke-width="'+(2*l.ow).toFixed(1)+'" stroke-linejoin="round"'):'')+T(' fill="'+l.c+'"')}).join('')+(a.r?'</g>':'')+'</svg>'}
+function fit(root){(root||document).querySelectorAll('.wlp .ds[data-o]').forEach(function(e){e.innerHTML=svg(lay(JSON.parse(e.dataset.o)))})}
+/* 옷 위 배치: 상품 편집 화면의 인쇄 영역(가로 29cm) 안에만 놓습니다 */
+var Z={hd:[26,38.5],mt:[22,40.6]};
+/* 82갤러리 기모 제품컷: '00_제품컷' 위젯이 WLPIMG에 넣어 줍니다 */
+function im(k){return '<img data-cut="'+k+'" src="'+((window.WLPIMG||{})[k]||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')+'" alt="'}
+function ds(type,o,x,y){var w=Math.min(o.W||240,285)/290*Z[type][1];return '<span class="ds" style="left:'+((x||50)-w/2)+'%;top:'+(y||Z[type][0])+'%;width:'+w+'%" data-o="'+esc(JSON.stringify(o))+'"></span>'}
+var all=function(){fit()};
+if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}
+window.WLP={lay:lay,svg:svg,ds:ds,fit:fit,esc:esc,im:im,
+ g:function(type,col,o,alt){return '<span class="g '+type+' '+col+'">'+im(type+'_'+col)+(alt||'')+'">'+(o?ds(type,o):'')+'</span>'},
+ won:function(v){return v.toLocaleString('ko-KR')+'원'}};
+})();
+</script>
+
+<style>
+.wlp.wlb h2{font:700 clamp(26px,3vw,38px)/1.38 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center}
+.wlp.wlb h2{text-wrap:balance}.wlp.wlb .sub{margin-top:14px;text-align:center;color:#555;font-size:17px}
+.wlp.wlb .go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 34px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:700}
+.wlp.wlb .ray{display:grid;place-items:center}.wlp.wlb .ray .g img,.wlp.wlb .rl .g img{filter:drop-shadow(0 5px 9px rgba(24,28,40,.10)) drop-shadow(0 24px 34px rgba(24,28,40,.17))}
+.wlp.wlb .sd{box-shadow:0 18px 44px rgba(28,33,56,.14),0 3px 10px rgba(28,33,56,.08)}
+.wlp.wlp.wlb a.go{color:#fff}.wlp.wlp.wlb a.go.w{color:#000;background:#fff}
+.wlp.wlb.b9{padding:96px 0}.wlp.wlb.b9 .gr{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}.wlp.wlb.b9 .gr>div{text-align:center}.wlp.wlb.b9 .gr .g{width:min(300px,76%);margin:0 auto 24px}.wlp.wlb.b9 .gr>div{display:flex;flex-direction:column}.wlp.wlb.b9 .gr .g{margin-top:auto}
+.wlp.wlb.b9 .dt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;text-align:left}.wlp.wlb.b9 figure{margin:0}.wlp.wlb.b9 .dt img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.wlp.wlb.b9 figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:#e2e2e2;min-height:4.5em}
+.wlp.wlb.b9 table{width:100%;border-collapse:collapse;margin-top:20px;text-align:left}.wlp.wlb.b9 td{padding:13px 0;border-top:1px solid #4a4a4a;vertical-align:top;color:#fff;background:none}.wlp.wlb.b9 td:first-child{width:92px;font-weight:700}.wlp.wlb.b9 tr:last-child td{border-bottom:1px solid #4a4a4a}.wlp.wlb.b9 .gr .go{margin-top:26px}
+@media(max-width:767px){.wlp.wlb.b9{padding:64px 0}.wlp.wlb.b9 .gr{grid-template-columns:1fr;gap:72px;margin-top:40px}.wlp.wlb.b9 .dt{gap:10px}.wlp.wlb.b9 figcaption{font-size:15px;min-height:0}}
+</style>
+<div class="wlp wlb b9 dark">
+<div class="in"><h2>보송한 기모에 탄탄한 핏까지<br>맨투맨 · 후드 상품 정보를 확인해보세요.</h2>
+<div class="gr"><div data-g="mt"><h3>기모 맨투맨</h3><div class="dt"><figure><img src="https://cdn.jsdelivr.net/gh/sunsun-moo/-@main/261223_lettering/mt1.webp" alt="기모 맨투맨 넥라인" loading="lazy"><figcaption>깔끔한 넥라인이 견고하게 박음질되어 있어요.</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/sunsun-moo/-@main/261223_lettering/mt2.webp" alt="기모 맨투맨 원단" loading="lazy"><figcaption>기모 안감이 차가운 공기를 차단하여 보온성이 좋아요.</figcaption></figure></div><table><tr><td>소재</td><td>면 60%, 폴리에스터 40%</td></tr><tr><td>사이즈</td><td>S, M, L, XL, 2XL</td></tr><tr><td>컬러</td><td>블랙, 차콜, 오트밀, 멜란지</td></tr><tr><td>두께</td><td>두꺼움, 비침 없음</td></tr><tr><td>핏</td><td>오버핏. L 기준 가슴단면 59cm, 총장 71cm</td></tr></table><a class="go w" href="/shop_view/?idx=6603" target="_blank" rel="noopener">맨투맨 상품 바로가기</a></div>
+<div data-g="hd"><h3>두껍고 짱짱한 기모 후드</h3><div class="dt"><figure><img src="https://cdn.jsdelivr.net/gh/sunsun-moo/-@main/261223_lettering/hd1.webp" alt="기모 후드 후드와 스트링" loading="lazy"><figcaption>적당한 후드와 동일한 컬러의 스트링이 달려 있어요.</figcaption></figure><figure><img src="https://cdn.jsdelivr.net/gh/sunsun-moo/-@main/261223_lettering/hd2.webp" alt="기모 후드 안감" loading="lazy"><figcaption>도톰한 기모 안감으로 보온성이 뛰어나요. 면 60%, 폴리 40% 혼방 원단이에요.</figcaption></figure></div><table><tr><td>소재</td><td>면 60%, 폴리에스터 40%</td></tr><tr><td>사이즈</td><td>S, M, L, XL, 2XL</td></tr><tr><td>컬러</td><td>블랙, 차콜, 오트밀, 멜란지</td></tr><tr><td>두께</td><td>두꺼움, 비침 없음</td></tr><tr><td>핏</td><td>오버핏. L 기준 가슴단면 59cm, 총장 70cm</td></tr></table><a class="go w" href="/shop_view/?idx=6604" target="_blank" rel="noopener">후드 상품 바로가기</a></div></div></div>
+</div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;
+root.querySelectorAll('[data-g]').forEach(function(e){var k=e.dataset.g;e.insertAdjacentHTML('afterbegin',WLP.g(k,k==='mt'?'oat':'mel',null,''))});
+})();
+</script>

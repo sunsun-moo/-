@@ -1,0 +1,120 @@
+<!-- [레터링 프로모션 수정본 06 템플릿 전면] -->
+<style>
+@font-face{font-family:wl-paper;src:url("https://office.weclo.kr/fonts/v1/wf74-paperlogy.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-bhs;src:url("https://office.weclo.kr/fonts/v1/wf12-black-han-sans.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-jua;src:url("https://office.weclo.kr/fonts/v1/wf16-bm-jua.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-anton;src:url("https://office.weclo.kr/fonts/v1/wf54-anton.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-bebas;src:url("https://office.weclo.kr/fonts/v1/wf64-bebas-neue.woff2") format("woff2");font-display:swap}
+@font-face{font-family:wl-lilita;src:url("https://office.weclo.kr/api/storefront/fonts/uf59acdb9992b41c5bee9417eb/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-archivo;src:url("https://office.weclo.kr/api/storefront/fonts/ufc64832d72eda492aaec515e2/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-graduate;src:url("https://office.weclo.kr/api/storefront/fonts/uf06afb9a1921b67d9cfe49dff/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-alfa;src:url("https://office.weclo.kr/api/storefront/fonts/uf540016c6ead6c6ac6f6967de/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-bagel;src:url("https://office.weclo.kr/api/storefront/fonts/ufa51ecf5e976763e8f8191e2f/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-playfair;src:url("https://office.weclo.kr/api/storefront/fonts/uf59024a785cf34cd367318c58/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-sacramento;src:url("https://office.weclo.kr/api/storefront/fonts/uf5c1dacc092389d23aa1a6c7b/file") format("woff2");font-display:swap}
+@font-face{font-family:wl-brush;src:url("https://office.weclo.kr/api/storefront/fonts/uf0822cffc22fe110ff1dbc6c6/file") format("woff2");font-display:swap}
+.wlp{box-sizing:border-box;width:var(--wlw,100vw);margin-left:calc(50% - var(--wlw,100vw)/2);overflow:hidden;background:#fff;color:#000;font:400 17px/1.6 Pretendard,"Pretendard Variable",sans-serif;letter-spacing:-.02em;word-break:keep-all;text-align:left}
+.wlp *,.wlp *::before{box-sizing:border-box}
+.wlp h2,.wlp h3,.wlp p,.wlp ul,.wlp dl,.wlp dd,.wlp figure{margin:0;padding:0}
+.wlp ul{list-style:none}
+.wlp h2{font:400 clamp(32px,4.8vw,64px)/1.16 wl-paper,Pretendard,sans-serif;letter-spacing:-.045em;color:inherit}
+.wlp h3{font:700 22px/1.35 Pretendard,sans-serif;letter-spacing:-.03em;color:inherit}
+.wlp a{color:inherit;text-decoration:none}
+.wlp button,.wlp input{font:inherit;letter-spacing:inherit;color:inherit;border-radius:0}
+.wlp button{cursor:pointer}
+.wlp a:focus-visible,.wlp button:focus-visible,.wlp input:focus-visible,.wlp summary:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.wlp .in{width:min(1200px,100% - 40px);margin:0 auto}
+.wlp.dark,.wlp .dark{background:#000;color:#fff}
+.wlp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font-weight:700;font-size:17px;background:#000;color:#fff;border:1px solid #000}
+.wlp a.btn{color:#fff}.wlp a.btn.w{color:#000}.wlp .btn.w{background:#fff;color:#000;border-color:#fff}
+.wlp .btn.o{background:transparent;color:inherit;border-color:currentColor}
+.wlp .g{position:relative;display:block}
+.wlp .g img{display:block;width:100%;height:auto;margin:0}.wlp .g.hd img{aspect-ratio:601/695}.wlp .g.mt img{aspect-ratio:662/727}
+.wlp .ds{position:absolute;display:block}
+.wlp .ds svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:767px){.wlp{font-size:16px}.wlp .btn{min-height:52px;padding:0 20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.wlp *{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* 공통 도구: 글자 모양(부채꼴·반원·원형·외곽선)을 사이트 '텍스트 꾸미기'와 같은 방식으로 그립니다 */
+(function(){
+var vw=function(){document.documentElement.style.setProperty('--wlw',document.documentElement.clientWidth+'px')};vw();
+if(window.WLP)return;addEventListener('resize',vw);
+var n=0,esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+/* 사이트 '꾸미기 모양'과 같은 계산식: 부채꼴 곡률 b는 -70~70, 반원 h, 외곽선 o는 0.3~5mm
+   o = {W 디자인 폭(mm), r 전체 기울기, L:[{t 문구, f 서체, c 글자색, s 외곽선색, o 외곽선(mm), b 곡률, h 반원, w 폭 비율, g 위 간격}]} */
+var cx=document.createElement('canvas').getContext('2d');cx.textAlign='center';
+function pt(l,u){ /* 사이트 좌표(가로 0~100)에서 가운데부터 u만큼 떨어진 점과 기울기 */
+ if(l.h){var a=u/40;return[50+40*Math.sin(a),70-40*Math.cos(a),Math.cos(a),Math.sin(a)]}
+ var b=l.b||0,t=.5,s=0,d=u<0?-.004:.004,x=50,y=65-.5*b,X,Y;
+ while(s<Math.abs(u)){t+=d;X=8+84*t;Y=65-2*t*(1-t)*b;s+=Math.hypot(X-x,Y-y);x=X;y=Y}
+ var dx=84,dy=-2*b*(1-2*t),m=Math.hypot(dx,dy);return[x,y,dx/m,dy/m]}
+function lay(o){var W=o.W||240,y=0,prev=null,out=[];
+ o.L.forEach(function(l,i){var n=l.t.length||1,ls=l.ls||0;cx.font='100px "'+(l.f||'wl-lilita')+'",wl-bhs,sans-serif';
+  var m=cx.measureText(l.t),e=ls*50*(n-1),il=m.actualBoundingBoxLeft+e,ir=m.actualBoundingBoxRight+e,A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent,
+  ow=(l.o||0)*1000/W,cur=l.b||l.h,F=cur?Math.min(10,100/(1.15*n)):100,q=F/100,pts=[],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,j,p;
+  if(cur){for(j=0;j<=24;j++){p=pt(l,q*(-il+(il+ir)*j/24));[[A*q],[-D*q]].forEach(function(h,k){var X=p[0]+p[3]*h[0],Y=p[1]-p[2]*h[0];if(k)pts.push([X-50,Y]);x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})}
+   var half=Math.max(50-x0,x1-50);x0=50-half;x1=50+half}
+  else{x0=50-Math.max(il,ir);x1=50+Math.max(il,ir);y0=-A;y1=D;pts=[[-(x1-50),D],[x1-50,D]]}
+  var k=((l.w||1)*1000-2*ow)/(x1-x0);if(l.z)k=Math.min(k,l.z/F);
+  var hw=(x1-x0)*k/2+ow,top=y;if(prev){top=0;prev.forEach(function(v){if(Math.abs(v[0])<=hw+20)top=Math.max(top,v[1])});if(!top)top=y;top+=l.g==null?30:l.g}
+  var ty=top+ow-y0*k,P=function(X,Y){return(500+(X-50)*k).toFixed(1)+','+(Y*k+ty).toFixed(1)},c0=cur?pt(l,0):null,ce=cur?pt(l,q*ir):null;
+  out.push({t:l.t,f:l.f||'wl-lilita',c:l.c||'#000',s:l.o?l.s:'',ow:ow,fs:F*k,ls:ls,x:500,y:cur?c0[1]*k+ty:ty,cur:l.h?'h':(l.b||0),
+   sag:cur?(ce[1]-c0[1])*k:0,ch:cur?2*(ce[0]-50)*k:0,
+   d:l.h?'M'+P(10,70)+' A'+(40*k).toFixed(1)+','+(40*k).toFixed(1)+' 0 0 1 '+P(90,70):l.b?'M'+P(8,65)+' Q'+P(50,65-l.b)+' '+P(92,65):'',
+   bb:[500-hw,top,500+hw,y1*k+ty+ow]});
+  prev=pts.map(function(v){return[v[0]*k,v[1]*k+ty+ow]});y=Math.max(y,y1*k+ty+ow)});
+ return{H:y,r:o.r||0,W:W,L:out}}
+function svg(a){var pad=a.r?1000*Math.abs(Math.sin(a.r*Math.PI/180))/2:0;
+ return '<svg viewBox="0 '+(-pad).toFixed(0)+' 1000 '+(a.H+2*pad).toFixed(0)+'" aria-hidden="true">'+(a.r?'<g transform="rotate('+a.r+' 500 '+(a.H/2).toFixed(0)+')">':'')+a.L.map(function(l){
+  var id='p'+(++n)+Math.random().toString(36).slice(2,6),at='text-anchor="middle" font-family="'+l.f+',wl-bhs,sans-serif" font-size="'+l.fs.toFixed(1)+'"'+(l.ls?' letter-spacing="'+(l.ls*l.fs).toFixed(1)+'"':''),
+  T=function(x){return l.d?'<text '+at+x+'><textPath href="#'+id+'" startOffset="50%">'+esc(l.t)+'</textPath></text>':'<text x="500" y="'+l.y.toFixed(1)+'" '+at+x+'>'+esc(l.t)+'</text>'};
+  return(l.d?'<path id="'+id+'" d="'+l.d+'" fill="none"/>':'')+(l.s?T(' fill="'+l.s+'" stroke="'+l.s+'" stroke-width="'+(2*l.ow).toFixed(1)+'" stroke-linejoin="round"'):'')+T(' fill="'+l.c+'"')}).join('')+(a.r?'</g>':'')+'</svg>'}
+function fit(root){(root||document).querySelectorAll('.wlp .ds[data-o]').forEach(function(e){e.innerHTML=svg(lay(JSON.parse(e.dataset.o)))})}
+/* 옷 위 배치: 상품 편집 화면의 인쇄 영역(가로 29cm) 안에만 놓습니다 */
+var Z={hd:[26,38.5],mt:[22,40.6]};
+/* 82갤러리 기모 제품컷: '00_제품컷' 위젯이 WLPIMG에 넣어 줍니다 */
+function im(k){return '<img data-cut="'+k+'" src="'+((window.WLPIMG||{})[k]||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')+'" alt="'}
+function ds(type,o,x,y){var w=Math.min(o.W||240,285)/290*Z[type][1];return '<span class="ds" style="left:'+((x||50)-w/2)+'%;top:'+(y||Z[type][0])+'%;width:'+w+'%" data-o="'+esc(JSON.stringify(o))+'"></span>'}
+var all=function(){fit()};
+if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}
+window.WLP={lay:lay,svg:svg,ds:ds,fit:fit,esc:esc,im:im,
+ g:function(type,col,o,alt){return '<span class="g '+type+' '+col+'">'+im(type+'_'+col)+(alt||'')+'">'+(o?ds(type,o):'')+'</span>'},
+ won:function(v){return v.toLocaleString('ko-KR')+'원'}};
+})();
+</script>
+
+<style>
+.wlp.wlb h2{font:700 clamp(26px,3vw,38px)/1.38 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center}
+.wlp.wlb h2{text-wrap:balance}.wlp.wlb .sub{margin-top:14px;text-align:center;color:#555;font-size:17px}
+.wlp.wlb .go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 34px;border-radius:10px;background:#1f1f1f;color:#fff;font-weight:700}
+.wlp.wlb .ray{display:grid;place-items:center}.wlp.wlb .ray .g img,.wlp.wlb .rl .g img{filter:drop-shadow(0 5px 9px rgba(24,28,40,.10)) drop-shadow(0 24px 34px rgba(24,28,40,.17))}
+.wlp.wlb .sd{box-shadow:0 18px 44px rgba(28,33,56,.14),0 3px 10px rgba(28,33,56,.08)}
+.wlp.wlp.wlb a.go{color:#fff}.wlp.wlp.wlb a.go.w{color:#000;background:#fff}
+.wlp.wlb.b6{padding:84px 0 88px}.wlp.wlb.b6 .wlw{margin-top:44px;background:#fff}.wlp.wlb.b6 .go{width:min(320px,calc(100% - 40px));margin:36px auto 0}
+@media(max-width:767px){.wlp.wlb.b6{padding:60px 0}.wlp.wlb.b6 h2{font-size:22px;padding:0 12px}.wlp.wlb.b6 .wlw{margin-top:28px}}
+.wlw{overflow:hidden}
+.wlw .rw{display:flex;width:max-content;animation:wlw 90s linear infinite}
+.wlw .rw:nth-child(even){animation-direction:reverse}
+.wlw:hover .rw{animation-play-state:paused}
+.wlw .t{flex:none;width:14.4vw;aspect-ratio:1;display:grid;place-items:center;margin:0 6px 6px 0}
+.wlw .t i{display:block;font-style:normal}.wlw .t svg{display:block;width:100%;height:auto;overflow:visible}
+.wlw .b{background:#191919}.wlw .c{background:#48484b}.wlw .o{background:#e8dfcf}.wlw .m{background:#c9cacc}
+@keyframes wlw{to{transform:translateX(-50%)}}
+@media(max-width:767px){.wlw .t{width:31vw;margin:0 4px 4px 0}}
+</style>
+<div class="wlp wlb b6">
+<h2>어떻게 디자인해야 할지 모르겠다면?<br>위클로가 준비한 템플릿으로 일단 시작.</h2><p class="sub">내용만 바꾸면<br><b>나만의 감각적인 맨투맨·후드가 완성돼요.</b></p>
+<div class="wlw" aria-hidden="true">
+<div class="rw"><div class="t b"><i style="width:92%"><svg viewBox="0 0 1000 307" aria-hidden="true"><path id="wt115-a" d="M-374.4,788.7 Q500.0,-460.5 1374.4,788.7" fill="none"/><text text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="208.2" fill="#c5172c" stroke="#c5172c" stroke-width="16.0" stroke-linejoin="round"><textPath href="#wt115-a" startOffset="50%">CHICAGO</textPath></text><text text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="208.2" fill="#ffffff"><textPath href="#wt115-a" startOffset="50%">CHICAGO</textPath></text><text x="500" y="294.8" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="67.1" letter-spacing="4.0" fill="#ffffff">WINDY CITY</text></svg></i></div><div class="t o"><i style="width:81%"><svg viewBox="0 -44 1000 912" aria-hidden="true"><g transform="rotate(-5 500 412)"><text x="500" y="245.9" text-anchor="middle" font-family="wl-bagel,wl-bhs,sans-serif" font-size="332.3" fill="#c5172c">GOOD</text><text x="500" y="529.9" text-anchor="middle" font-family="wl-bagel,wl-bhs,sans-serif" font-size="354.9" fill="#c5172c">DAYS</text><text x="500" y="821.3" text-anchor="middle" font-family="wl-bagel,wl-bhs,sans-serif" font-size="364.7" fill="#c5172c">ONLY</text></g></svg></i></div><div class="t m"><i style="width:92%"><svg viewBox="0 0 1000 334" aria-hidden="true"><path id="wt117-a" d="M-197.8,682.5 Q500.0,-397.5 1197.8,682.5" fill="none"/><text text-anchor="middle" font-family="wl-alfa,wl-bhs,sans-serif" font-size="166.2" fill="#ffffff" stroke="#ffffff" stroke-width="19.2" stroke-linejoin="round"><textPath href="#wt117-a" startOffset="50%">INCHEON</textPath></text><text text-anchor="middle" font-family="wl-alfa,wl-bhs,sans-serif" font-size="166.2" fill="#1c2b4a"><textPath href="#wt117-a" startOffset="50%">INCHEON</textPath></text><text x="500" y="304.6" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="60.8" letter-spacing="3.6" fill="#1c2b4a">HARBOR CLUB</text></svg></i></div><div class="t c"><i style="width:81%"><svg viewBox="0 0 1000 713" aria-hidden="true"><text x="500" y="160.1" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="228.7" fill="#d7f04a">GELATO</text><text x="500" y="342.8" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="228.7" fill="#d7f04a">GELATO</text><text x="500" y="525.5" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="228.7" fill="#d7f04a">GELATO</text><text x="500" y="708.2" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="228.7" fill="#d7f04a">GELATO</text></svg></i></div><div class="t o"><i style="width:88%"><svg viewBox="0 0 1000 328" aria-hidden="true"><path id="wt119-a" d="M-345.7,867.8 Q500.0,-541.7 1345.7,867.8" fill="none"/><text text-anchor="middle" font-family="wl-jua,wl-bhs,sans-serif" font-size="201.4" fill="#19573a"><textPath href="#wt119-a" startOffset="50%">느려도 완주</textPath></text><text x="500" y="288.9" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="66.0" letter-spacing="4.0" fill="#19573a">RUN CLUB</text></svg></i></div><div class="t b"><i style="width:88%"><svg viewBox="0 0 1000 416" aria-hidden="true"><text x="500" y="146.2" text-anchor="middle" font-family="wl-playfair,wl-bhs,sans-serif" font-size="200.3" fill="#ffd23c">See you</text><text x="500" y="373.6" text-anchor="middle" font-family="wl-playfair,wl-bhs,sans-serif" font-size="224.2" fill="#ffd23c">at the top</text></svg></i></div><div class="t m"><i style="width:85%"><svg viewBox="0 0 1000 631" aria-hidden="true"><text x="500" y="195.9" text-anchor="middle" font-family="wl-bagel,wl-bhs,sans-serif" font-size="264.7" fill="#000000">NO</text><text x="500" y="411.8" text-anchor="middle" font-family="wl-bagel,wl-bhs,sans-serif" font-size="261.2" fill="#000000">FISHING</text><text x="500" y="628.5" text-anchor="middle" font-family="wl-bagel,wl-bhs,sans-serif" font-size="262.2" fill="#000000">CLUB</text></svg></i></div></div>
+<div class="rw"><div class="t c"><i style="width:81%"><svg viewBox="0 0 1000 412" aria-hidden="true"><path id="wt122-a" d="M-829.2,1235.2 Q500.0,-663.7 1829.2,1235.2" fill="none"/><text text-anchor="middle" font-family="wl-anton,wl-bhs,sans-serif" font-size="316.5" fill="#000000" stroke="#000000" stroke-width="27.3" stroke-linejoin="round"><textPath href="#wt122-a" startOffset="50%">BERLIN</textPath></text><text text-anchor="middle" font-family="wl-anton,wl-bhs,sans-serif" font-size="316.5" fill="#ffffff"><textPath href="#wt122-a" startOffset="50%">BERLIN</textPath></text><text x="500" y="412.1" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="75.7" letter-spacing="4.5" fill="#ffffff">EST. 2026</text></svg></i></div><div class="t o"><i style="width:92%"><svg viewBox="0 0 1000 314" aria-hidden="true"><text x="500" y="151.2" text-anchor="middle" font-family="wl-sacramento,wl-bhs,sans-serif" font-size="204.3" fill="#1c2b4a">Slow Sunday</text><text x="500" y="313.3" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="57.3" fill="#1c2b4a">NO PLANS TODAY</text></svg></i></div><div class="t b"><i style="width:77%"><svg viewBox="0 0 1000 723" aria-hidden="true"><text x="500" y="384.9" text-anchor="middle" font-family="wl-bhs,wl-bhs,sans-serif" font-size="506.5" fill="#ffffff">퇴근</text><text x="500" y="722.7" text-anchor="middle" font-family="wl-bhs,wl-bhs,sans-serif" font-size="399.7" fill="#ffffff">합시다</text></svg></i></div><div class="t m"><i style="width:88%"><svg viewBox="0 0 1000 330" aria-hidden="true"><path id="wt125-a" d="M-547.7,937.9 Q500.0,-558.8 1547.7,937.9" fill="none"/><text text-anchor="middle" font-family="wl-lilita,wl-bhs,sans-serif" font-size="249.5" fill="#ffffff" stroke="#ffffff" stroke-width="25.0" stroke-linejoin="round"><textPath href="#wt125-a" startOffset="50%">MIAMI</textPath></text><text text-anchor="middle" font-family="wl-lilita,wl-bhs,sans-serif" font-size="249.5" fill="#ff3d93"><textPath href="#wt125-a" startOffset="50%">MIAMI</textPath></text><text x="500" y="330.3" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="68.7" letter-spacing="4.1" fill="#ff3d93">BEACH CLUB</text></svg></i></div><div class="t o"><i style="width:77%"><svg viewBox="0 0 1000 580" aria-hidden="true"><text x="500" y="274.8" text-anchor="middle" font-family="wl-bebas,wl-bhs,sans-serif" font-size="387.0" fill="#c5172c">RUN IS</text><text x="500" y="575.9" text-anchor="middle" font-family="wl-bebas,wl-bhs,sans-serif" font-size="384.9" fill="#c5172c">PERFECT</text></svg></i></div><div class="t c"><i style="width:88%"><svg viewBox="0 0 1000 287" aria-hidden="true"><path id="wt127-a" d="M-267.4,924.8 A767.4,767.4 0 0 1 1267.4,924.8" fill="none"/><text text-anchor="middle" font-family="wl-jua,wl-bhs,sans-serif" font-size="191.9" fill="#ffd23c"><textPath href="#wt127-a" startOffset="50%">우리 팀 최고</textPath></text><text x="500" y="281.0" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="65.7" letter-spacing="3.9" fill="#ffffff">SINCE 2026</text></svg></i></div><div class="t b"><i style="width:85%"><svg viewBox="0 -52 1000 904" aria-hidden="true"><g transform="rotate(-6 500 400)"><text x="500" y="242.8" text-anchor="middle" font-family="wl-brush,wl-bhs,sans-serif" font-size="351.9" fill="#ffffff">COFFEE</text><text x="500" y="500.9" text-anchor="middle" font-family="wl-brush,wl-bhs,sans-serif" font-size="337.8" fill="#ffffff">STUDY</text><text x="500" y="781.8" text-anchor="middle" font-family="wl-brush,wl-bhs,sans-serif" font-size="358.3" fill="#ffffff">REPEAT</text></g></svg></i></div></div>
+<div class="rw"><div class="t o"><i style="width:74%"><svg viewBox="0 0 1000 674" aria-hidden="true"><text x="500" y="316.7" text-anchor="middle" font-family="wl-bhs,wl-bhs,sans-serif" font-size="416.7" fill="#c5172c">오늘도</text><text x="500" y="673.9" text-anchor="middle" font-family="wl-bhs,wl-bhs,sans-serif" font-size="424.6" fill="#c5172c">무사히</text></svg></i></div><div class="t b"><i style="width:77%"><svg viewBox="0 0 1000 461" aria-hidden="true"><path id="wt144-a" d="M-948.5,1486.9 Q500.0,-858.4 1948.5,1486.9" fill="none"/><text text-anchor="middle" font-family="wl-anton,wl-bhs,sans-serif" font-size="344.9" fill="#19573a" stroke="#19573a" stroke-width="28.6" stroke-linejoin="round"><textPath href="#wt144-a" startOffset="50%">ROMA</textPath></text><text text-anchor="middle" font-family="wl-anton,wl-bhs,sans-serif" font-size="344.9" fill="#ffffff"><textPath href="#wt144-a" startOffset="50%">ROMA</textPath></text><text x="500" y="460.8" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="112.1" letter-spacing="6.7" fill="#ffffff">CIAO</text></svg></i></div><div class="t m"><i style="width:81%"><svg viewBox="0 0 1000 451" aria-hidden="true"><text x="500" y="212.3" text-anchor="middle" font-family="wl-playfair,wl-bhs,sans-serif" font-size="279.3" fill="#1c2b4a">ONE</text><text x="500" y="431.1" text-anchor="middle" font-family="wl-playfair,wl-bhs,sans-serif" font-size="248.0" fill="#1c2b4a">OF ONE</text></svg></i></div><div class="t c"><i style="width:81%"><svg viewBox="0 -44 1000 752" aria-hidden="true"><g transform="rotate(-5 500 332)"><text x="500" y="296.5" text-anchor="middle" font-family="wl-brush,wl-bhs,sans-serif" font-size="456.2" fill="#d7f04a">LUCKY</text><text x="500" y="637.9" text-anchor="middle" font-family="wl-brush,wl-bhs,sans-serif" font-size="446.7" fill="#d7f04a">CLUB</text></g></svg></i></div><div class="t o"><i style="width:92%"><svg viewBox="0 0 1000 327" aria-hidden="true"><path id="wt147-a" d="M-118.6,554.5 Q500.0,-299.7 1118.6,554.5" fill="none"/><text text-anchor="middle" font-family="wl-alfa,wl-bhs,sans-serif" font-size="147.3" fill="#ffffff" stroke="#ffffff" stroke-width="19.2" stroke-linejoin="round"><textPath href="#wt147-a" startOffset="50%">PORTLAND</textPath></text><text text-anchor="middle" font-family="wl-alfa,wl-bhs,sans-serif" font-size="147.3" fill="#19573a"><textPath href="#wt147-a" startOffset="50%">PORTLAND</textPath></text><text x="500" y="288.7" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="54.9" letter-spacing="3.3" fill="#19573a">RAINY DAY CREW</text></svg></i></div><div class="t b"><i style="width:85%"><svg viewBox="0 0 1000 343" aria-hidden="true"><path id="wt148-a" d="M-526.2,972.4 Q500.0,-591.3 1526.2,972.4" fill="none"/><text text-anchor="middle" font-family="wl-jua,wl-bhs,sans-serif" font-size="244.3" fill="#ff8fbd"><textPath href="#wt148-a" startOffset="50%">동네 크루</textPath></text><text x="500" y="343.4" text-anchor="middle" font-family="wl-graduate,wl-bhs,sans-serif" font-size="52.3" letter-spacing="3.1" fill="#ffffff">EVERY WEDNESDAY</text></svg></i></div><div class="t m"><i style="width:77%"><svg viewBox="0 0 1000 633" aria-hidden="true"><text x="500" y="193.4" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="276.3" fill="#1b4fd6">HELLO</text><text x="500" y="410.4" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="276.3" fill="#1b4fd6">HELLO</text><text x="500" y="627.3" text-anchor="middle" font-family="wl-archivo,wl-bhs,sans-serif" font-size="276.3" fill="#1b4fd6">HELLO</text></svg></i></div></div>
+</div>
+<a class="go" href="/templates" target="_blank" rel="noopener">더 많은 템플릿 보러 가기</a>
+</div>
+<script>
+(function(){var root=document.currentScript.previousElementSibling;
+/* 템플릿 115~149번(PSD·SVG와 같은 디자인). 줄이 끊기지 않게 한 번 더 이어 붙입니다 */
+root.querySelectorAll('.wlw .rw').forEach(function(r){r.insertAdjacentHTML('beforeend',r.innerHTML.replace(/(wt\d+)-a/g,'$1-b'))});
+})();
+</script>
